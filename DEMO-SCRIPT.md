@@ -48,7 +48,7 @@ uv run scripts/worker_v1.py
 
 **Say:** "Here's our v1 worker. It registers OrderWorkflow v1 which processes orders in a loop every 30 seconds. Let's get it running."
 
-**Show:** Worker startup log.
+**Show:** Worker startup log. See `scripts/worker_v1.py` (build ID declared at line 42, workflow registered at line 38).
 
 **Key point:** Worker declares its build ID ("1.0") and deployment name on startup.
 
@@ -75,7 +75,7 @@ temporal worker deployment set-current-version \
 uv run scripts/starter.py
 ```
 
-**Say:** "Notice the starter has zero version awareness. It just says 'start OrderWorkflow'. Temporal figures out which worker to route it to."
+**Say:** "Notice the starter has zero version awareness. It just says 'start OrderWorkflow'. Temporal figures out which worker to route it to." See `scripts/starter.py` (lines 16-20 — no version info, just workflow name and task queue).
 
 **Show:** Worker v1 terminal showing cyan `[v1] Processing order...` output every 30s.
 
@@ -95,6 +95,12 @@ uv run scripts/starter.py
 
 ### Step 5: Show v2 code (optional)
 
+**Show files:**
+- `versioning_demo/workflow_v2.py` — compare with `versioning_demo/workflow_v1.py`
+  - Breaking change #1: `validate_order` activity added before each process step (line 29-32)
+  - Breaking change #2: `process_order_v2` replaces `process_order`, different signature (lines 34-38)
+- `versioning_demo/activities.py` — v2 activities at lines 16-29
+
 **Say:** "Now let's look at v2. Two breaking changes: we added a validate_order step before every process step, and we swapped process_order for process_order_v2 with a different signature. If we tried to replay v1 workflows on this code, it would fail. But with PINNED versioning, we don't need to worry about that."
 
 **Key point:** Breaking changes are fine because PINNED workflows stay on their original version.
@@ -110,7 +116,7 @@ uv run scripts/worker_v2.py
 
 **Say:** "Starting v2 alongside v1. Both workers are running simultaneously - this is what Temporal calls a 'rainbow deployment'."
 
-**Show:** Both worker terminals side by side.
+**Show:** Both worker terminals side by side. See `scripts/worker_v2.py` (build ID "2.0" at line 42, v2 workflows/activities at lines 38-39).
 
 **Key point:** Multiple worker versions coexist. No need to stop v1.
 
