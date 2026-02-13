@@ -20,7 +20,7 @@ DEPLOYMENT_NAME = "order-processing"
 
 logging.basicConfig(
     level=logging.INFO,
-    handlers=[RichHandler(rich_tracebacks=True)],
+    handlers=[RichHandler(rich_tracebacks=True, markup=True)],
 )
 
 
@@ -48,7 +48,7 @@ async def main() -> None:
         ),
     )
 
-    logging.info("Worker v1.0 started, polling on %s", TASK_QUEUE)
+    logging.info("Worker [bold yellow]v1.0[/] started, polling on %s", TASK_QUEUE)
     await worker.run()
 
 
